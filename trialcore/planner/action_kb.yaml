@@ -1,0 +1,25 @@
+actions:
+  keyword:
+    description: Extract patient keywords and check for missing critical fields
+    allowed_next: [retrieval, ask_missing_info, human_review, stop]
+  retrieval:
+    description: Retrieve candidate clinical trials
+    allowed_next: [matching, keyword, ask_missing_info, human_review, stop]
+  matching:
+    description: Evaluate each candidate trial for patient-trial matching
+    allowed_next: [aggregation, retrieval, ask_missing_info, human_review, stop]
+  aggregation:
+    description: Aggregate trial-level matching information
+    allowed_next: [ranking, matching, human_review, stop]
+  ranking:
+    description: Generate the final ranking and draft results
+    allowed_next: [report, retrieval, matching, human_review, stop]
+  report:
+    description: Package the final output
+    allowed_next: [stop]
+  ask_missing_info:
+    description: Record a request for missing patient information and continue to reporting
+    allowed_next: [report]
+  human_review:
+    description: Route high-risk or conflicting cases to human review
+    allowed_next: [stop]

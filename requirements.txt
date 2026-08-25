@@ -1,0 +1,12 @@
+faiss-cpu>=1.8
+langgraph>=1.0
+nltk>=3.9
+numpy>=2.0
+openai>=2.0
+pandas>=2.2
+PyYAML>=6.0
+rank-bm25>=0.2.2
+requests>=2.31
+torch>=2.4
+tqdm>=4.66
+transformers>=4.45
